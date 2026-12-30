@@ -43,3 +43,7 @@ Permisos que pide:
 | Descargas | Bajar los archivos y bloquear los no permitidos |
 | Pestañas | Seguir una descarga que se abre en otra pestaña |
 | Almacenamiento | Guardar tus ajustes |
+
+## Licencia
+
+[MIT](LICENSE)
