@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Cazadescargas",
+  "version": "1.1.0",
+  "description": "Encuentra los botones de descarga de cada página. Descarga solo en tus webs de confianza y con un clic en las demás.",
+  "minimum_chrome_version": "116",
+  "permissions": ["downloads", "storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["common.js", "detector.js", "trip.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Cazadescargas",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

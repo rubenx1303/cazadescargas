@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cazadescargas</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Cazadescargas</h1>
+    <label class="switch"><span id="power-text">Encendida</span><input type="checkbox" id="enabled" role="switch"></label>
+  </header>
+
+  <section id="site" hidden>
+    <label class="switch trust">
+      <span><strong id="host"></strong><small id="trust-text"></small></span>
+      <input type="checkbox" id="trusted" role="switch">
+    </label>
+  </section>
+
+  <form id="trip" hidden>
+    <label for="word">Ir a una opción concreta</label>
+    <div class="ask">
+      <input id="word" type="text" placeholder="Mega, 1080p, PDF…" autocomplete="off" spellcheck="false" maxlength="60">
+      <button id="go" class="plain">Ir</button>
+    </div>
+    <div id="quick" role="group" aria-label="Opciones rápidas"></div>
+    <p id="trip-text" role="status" hidden></p>
+  </form>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+    <button id="reload" class="plain" hidden>Recargar la página</button>
+    <ul id="items"></ul>
+  </main>
+  <div id="bar" hidden><button id="all" class="primary"></button></div>
+
+  <details>
+    <summary>Ajustes</summary>
+    <fieldset>
+      <legend>Bajar automáticamente</legend>
+      <label><input type="checkbox" data-kind="video"> Vídeos</label>
+      <label><input type="checkbox" data-kind="pdf"> PDF</label>
+      <label><input type="checkbox" data-kind="image"> Imágenes</label>
+      <label><input type="checkbox" data-kind="other"> Audio, documentos y ZIP</label>
+    </fieldset>
+    <label class="row">Máximo automático por página <input type="number" id="limit" min="1" max="100"></label>
+    <label class="row">Marcar los botones en la página <input type="checkbox" id="highlight"></label>
+    <div id="trusted-box" hidden>
+      <h2>Webs de confianza</h2>
+      <ul id="trusted-list"></ul>
+    </div>
+    <button id="forget" class="plain">Olvidar lo ya descargado</button>
+  </details>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
